@@ -6,10 +6,21 @@ android {
   applicationId 'com.moncy.wellness.app'
   minSdk 26
   targetSdk 35
-  versionCode 1
-  versionName '1.0.0'
+  versionCode 2
+  versionName '1.1.0'
   buildConfigField 'String', 'RELEASE_REPO', '"expensivebreath-art/Moncyreddy-wellness-app"'
  }
+ signingConfigs {
+  if (System.getenv('MONCY_KEYSTORE_FILE')) {
+   release {
+    storeFile file(System.getenv('MONCY_KEYSTORE_FILE'))
+    storePassword System.getenv('MONCY_STORE_PASSWORD')
+    keyAlias System.getenv('MONCY_KEY_ALIAS')
+    keyPassword System.getenv('MONCY_KEY_PASSWORD')
+   }
+  }
+ }
+ buildTypes { release { if (System.getenv('MONCY_KEYSTORE_FILE')) signingConfig signingConfigs.release } }
  buildFeatures { buildConfig true }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
